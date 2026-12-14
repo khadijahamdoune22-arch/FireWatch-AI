@@ -1,194 +1,495 @@
- 
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>FireWatch AI - Dashboard</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .detection-form {
+            background: white;
+            border: 2px dashed #a9c4b0;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .upload-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .file-input {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+        }
+
+        .upload-btn {
+            background: #287345;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .upload-btn:hover {
+            background: #174c32;
+        }
+
+        .result-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .result-image {
+            width: 100%;
+            max-width: 650px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 12px;
+        }
+
+        .detection-item {
+            background: #e5f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .error-message {
+            background: #ffe5e5;
+            color: #b42318;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .success-message {
+            background: #e0f5e7;
+            color: #237b43;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .section {
+            scroll-margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .file-input {
+                width: 100%;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <!-- SIDEBAR -->
 
-            <div class="logo">
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>🔥</span>
+            <h2>FireWatch AI</h2>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#detection">🔍 Détection</a>
+            <a href="#cameras">📹 Caméras</a>
+            <a href="#carte">🗺️ Carte</a>
+            <a href="#alertes">🚨 Alertes</a>
+            <a href="#historique">📋 Historique</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>FireWatch AI</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content" id="dashboard">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Tableau de bord</h1>
+
+                <p>
+                    Système intelligent de surveillance des forêts
+                </p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                Système actif
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h2>Bienvenue sur FireWatch AI 🌲</h2>
+
+            <p>
+                Surveillez les forêts et détectez rapidement
+                les risques d'incendie grâce à l'intelligence
+                artificielle et au modèle YOLO.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="statistics">
+
+            <div class="stat-card">
+
+                <span>📹</span>
+
+                <h3>Caméras</h3>
+
+                <p>0</p>
+
+                <small>Aucune caméra connectée</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
                 <span>🔥</span>
-                <h2>FireWatch AI</h2>
+
+                <h3>Incendies détectés</h3>
+
+                <p>0</p>
+
+                <small>Aucune détection enregistrée</small>
+
             </div>
 
-            <p class="menu-title">MENU PRINCIPAL</p>
 
-            <nav>
-                <a href="#dashboard" class="active">🏠 Dashboard</a>
-                <a href="#detection">🔍 Détection</a>
-                <a href="#cameras">📹 Caméras</a>
-                <a href="#carte">🗺️ Carte</a>
-                <a href="#alertes">🚨 Alertes</a>
-                <a href="#historique">📋 Historique</a>
-            </nav>
+            <div class="stat-card">
 
-            <div class="sidebar-footer">
-                <p>FireWatch AI</p>
-                <small>Version 1.0</small>
+                <span>🚨</span>
+
+                <h3>Alertes</h3>
+
+                <p>0</p>
+
+                <small>Aucune alerte enregistrée</small>
+
             </div>
 
-        </aside>
+
+            <div class="stat-card">
+
+                <span>🖼️</span>
+
+                <h3>Images analysées</h3>
+
+                <p>0</p>
+
+                <small>Aucune image analysée</small>
+
+            </div>
+
+        </section>
 
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content" id="dashboard">
 
-            <header class="topbar">
-                <div>
-                    <h1>Tableau de bord</h1>
-                    <p>Système intelligent de surveillance des forêts</p>
-                </div>
+        <!-- DETECTION -->
 
-                <div class="status">
-                    <span class="status-dot"></span>
-                    Système actif
-                </div>
-            </header>
+        <section class="section" id="detection">
 
+            <h2>🔍 Détection des incendies</h2>
 
-            <!-- WELCOME -->
-            <section class="welcome">
-                <div>
-                    <h2>Bienvenue sur FireWatch AI 🌲</h2>
-                    <p>
-                        Surveillez les forêts et détectez rapidement
-                        les risques d'incendie grâce à l'intelligence artificielle.
-                    </p>
-                </div>
-            </section>
+            <div class="detection-form">
 
+                <div class="upload-icon">📁</div>
 
-            <!-- STATISTICS -->
-            <section class="statistics">
+                <h3>Analyser une image</h3>
 
-                <div class="stat-card">
-                    <span>📹</span>
-                    <h3>Caméras</h3>
-                    <p>0</p>
-                    <small>Aucune caméra connectée</small>
-                </div>
+                <p>
+                    Importez une image de forêt pour détecter
+                    la présence de feu ou de fumée.
+                </p>
 
-                <div class="stat-card">
-                    <span>🔥</span>
-                    <h3>Incendies détectés</h3>
-                    <p>0</p>
-                    <small>Aucune détection enregistrée</small>
-                </div>
+                <form method="POST"
+                      action="/"
+                      enctype="multipart/form-data">
 
-                <div class="stat-card">
-                    <span>🚨</span>
-                    <h3>Alertes</h3>
-                    <p>0</p>
-                    <small>Aucune alerte enregistrée</small>
-                </div>
+                    <input
+                        type="file"
+                        name="image"
+                        class="file-input"
+                        accept=".jpg,.jpeg,.png"
+                        required
+                    >
 
-                <div class="stat-card">
-                    <span>🖼️</span>
-                    <h3>Images analysées</h3>
-                    <p>0</p>
-                    <small>Aucune image analysée</small>
-                </div>
-
-            </section>
-
-
-            <!-- DETECTION -->
-            <section class="section" id="detection">
-
-                <h2>Détection des incendies</h2>
-
-                <div class="detection-box">
-
-                    <div class="upload-icon">📁</div>
-
-                    <h3>Analyser une image</h3>
-
-                    <p>
-                        Importez une image de forêt pour préparer
-                        une analyse par intelligence artificielle.
-                    </p>
-
-                    <button type="button" class="upload-btn" disabled>
-                        Choisir une image
+                    <button type="submit" class="upload-btn">
+                        🔍 Analyser l'image
                     </button>
 
-                    <small>Formats prévus : JPG, JPEG, PNG</small>
+                </form>
+
+                <small>
+                    Formats acceptés : JPG, JPEG, PNG
+                </small>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+                <div class="error-message">
+                    ⚠️ {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <!-- DETECTION RESULTS -->
+
+            {% if result_image %}
+
+                <div class="result-box">
+
+                    <h3>📊 Résultat de l'analyse</h3>
+
+                    <img
+                        src="{{ url_for('static',
+                        filename='results/' + result_image) }}"
+                        alt="Image analysée par YOLO"
+                        class="result-image"
+                    >
+
+                    <h3>Détections trouvées :</h3>
+
+                    {% if detections %}
+
+                        {% for item in detections %}
+
+                            <div class="detection-item">
+
+                                🔥 <strong>{{ item.class }}</strong>
+
+                                <br><br>
+
+                                Confidence :
+                                {{ item.confidence }}%
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="success-message">
+                            ✅ Aucune détection de feu ou de fumée.
+                        </div>
+
+                    {% endif %}
 
                 </div>
 
-            </section>
+            {% endif %}
+
+        </section>
 
 
-            <!-- CAMERAS -->
-            <section class="section" id="cameras">
 
-                <h2>Surveillance des caméras</h2>
+        <!-- CAMERAS -->
 
-                <div class="empty-box">
-                    📹
-                    <p>Aucune caméra n'est connectée actuellement.</p>
-                </div>
+        <section class="section" id="cameras">
 
-            </section>
+            <h2>📹 Surveillance des caméras</h2>
 
+            <div class="empty-box">
 
-            <!-- MAP -->
-            <section class="section" id="carte">
+                📹
 
-                <h2>Carte géographique</h2>
+                <p>
+                    Aucune caméra n'est connectée actuellement.
+                </p>
 
-                <div class="empty-box">
-                    🗺️
-                    <p>La carte des zones surveillées sera disponible prochainement.</p>
-                </div>
+                <small>
+                    Module de surveillance en préparation.
+                </small>
 
-            </section>
+            </div>
+
+        </section>
 
 
-            <!-- ALERTS -->
-            <section class="section" id="alertes">
 
-                <h2>Dernières alertes</h2>
+        <!-- MAP -->
 
-                <div class="empty-box">
-                    🚨
-                    <p>Aucune alerte à afficher.</p>
-                </div>
+        <section class="section" id="carte">
 
-            </section>
+            <h2>🗺️ Carte géographique</h2>
 
+            <div class="empty-box">
 
-            <!-- HISTORY -->
-            <section class="section" id="historique">
+                🗺️
 
-                <h2>Historique des analyses</h2>
+                <p>
+                    La carte des zones surveillées sera disponible prochainement.
+                </p>
 
-                <div class="empty-box">
-                    📋
-                    <p>L'historique sera affiché ici.</p>
-                </div>
+                <small>
+                    Géolocalisation des incendies en préparation.
+                </small>
 
-            </section>
+            </div>
+
+        </section>
 
 
-            <footer>
-                <p>© 2026 FireWatch AI - Système intelligent de détection des incendies</p>
-            </footer>
 
-        </main>
+        <!-- ALERTS -->
 
-    </div>
+        <section class="section" id="alertes">
+
+            <h2>🚨 Dernières alertes</h2>
+
+            <div class="empty-box">
+
+                🚨
+
+                <p>
+                    Aucune alerte à afficher.
+                </p>
+
+                <small>
+                    Système de notification en préparation.
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HISTORY -->
+
+        <section class="section" id="historique">
+
+            <h2>📋 Historique des analyses</h2>
+
+            <div class="empty-box">
+
+                📋
+
+                <p>
+                    L'historique des analyses sera affiché ici.
+                </p>
+
+                <small>
+                    Enregistrement des détections en préparation.
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 FireWatch AI -
+                Système intelligent de détection des incendies
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // Navigation active
+
+    const links = document.querySelectorAll("nav a");
+
+    links.forEach(link => {
+
+        link.addEventListener("click", function() {
+
+            links.forEach(item =>
+                item.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+
+    // Vérification du fichier image
+
+    const fileInput = document.querySelector(
+        'input[name="image"]'
+    );
+
+    fileInput.addEventListener("change", function() {
+
+        if (this.files.length > 0) {
+
+            console.log(
+                "Image sélectionnée : " + this.files[0].name
+            );
+
+        }
+
+    });
+
+</script>
 
 </body>
 </html>
+
